@@ -11,7 +11,7 @@ This article is inspired by the following articles:
 
 ## REST API endpoint
 
-### Setup 0
+### Step 0
 
 Make sure Nginx is installed and configured correctly with proxy pass to Flask server.
 
@@ -24,7 +24,9 @@ wget https://dl.eff.org/certbot-auto
 chmod a+x certbot-auto
 
 # Replace 'example' and 'thing' with the site and domain that need to be secure
-# One cert is able to secure multiple sites. Each site can have multiple domains.
+# One cert is able to secure multiple sites.
+# One site can have multiple domains.
+
 ./certbot-auto certonly --webroot -w /var/www/example -d example.com -d www.example.com -w /var/www/thing -d thing.is -d m.thing.is
 ```
 
@@ -39,6 +41,7 @@ This is because that `Certbot` is downloading packages from foreign server.
 ### Optional Step
 
 ```sh
+cd
 mkdir .pip
 vim .pip/pip.conf
 ```
@@ -102,10 +105,17 @@ save and run:
 
 ```sh
 pip install -r letsencrypt-requirements.txt
+```
+
+### Step 2
+
+Continue from Step 1:
+
+```
 ./certbot-auto certonly --webroot -w /var/www/example -d example.com -d www.example.com -w /var/www/thing -d thing.is -d m.thing.is
 ```
 
-The last command will ask `letsencrypt` to visit `/.wellknown` of current port80 site for authentication. Make sure that Nginx has permission to read this directory.
+This command asks `letsencrypt` to visit `/.wellknown` for authentication. Make sure that Nginx has permission to read this directory with a proper site name.
 
 ```sh
 chmod 700 /var/www/example/.well-known
@@ -135,7 +145,7 @@ server {
         ssl_ciphers HIGH:!aNULL:!MD5;
 
         location / {
-                # internal server running node or python
+                # node or flask server behinds Nginx
                 proxy_pass http://127.0.0.1:8090;
         }
 
