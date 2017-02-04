@@ -6,10 +6,10 @@ This article explains how to complete the very basic configuration of a VM befor
 - 地区: 中国北部
 - 实例类型: A2v2（2核，4GB）
 - 操作系统: Ubuntu 14.04
-- 账户: jk / Jkom16099!@#
+- 账户: <user> / <password>
 - 存储账户: 自动生成
-- 公网IP: 139.217.20.2
-- 域名: picc-ascvd.chinanorth.cloudapp.chinacloudapi.cn
+- 公网IP: <public_ip>
+- 域名: <domain>
 - 开放端口
   - 22: SSH
   - 80: HTTP
@@ -155,9 +155,9 @@ ssh jk@picc-ascvd.chinanorth.cloudapp.chinacloudapi.cn #登录服务器
 mongo admin #进入mongodb shell环境
 db.auth("root", "16099!@#") #登录
 use picc-ascvd #切换到相应数据库
-db.createUser({user: 'jkom', pwd: 'Jkom16099!', roles:['readWrite', db: 'picc-ascvd']}) #为指定数据库添加可读写权限的用户
+db.createUser({user: 'jkom', pwd: '******', roles:['readWrite', db: 'picc-ascvd']}) #为指定数据库添加可读写权限的用户
 use picc-ascvd-dev
-db.createUser({user: 'jk', pwd: 'Jkom16099!', roles:['readWrite', db: 'picc-ascvd-dev']}) #为指定数据库添加可读写权限的用户
+db.createUser({user: 'jk', pwd: '******', roles:['readWrite', db: 'picc-ascvd-dev']}) #为指定数据库添加可读写权限的用户
 show users #显示当前数据库有哪些用户
 ```
 
@@ -194,7 +194,7 @@ sudo reboot
 
 ### 设置新建账户的访问权限
 
-1. 登录 139.217.20.2:15672
+1. 登录 <public_ip>:15672
 2. 在 Admin Tab 页中设置当前用户的 virtual host permission 为 '/'
 
 
