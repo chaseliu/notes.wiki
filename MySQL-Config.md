@@ -1,0 +1,37 @@
+## 安装
+
+```
+wget http://dev.mysql.com/get/mysql-apt-config_0.8.1-1_all.deb
+sudo dpkg -i mysql-apt-config_0.8.1-1_all.deb
+sudo apt-get update
+sudo apt-get install mysql-server
+
+sudo mysql_secure_installation
+```
+
+
+## 变更存储位置
+
+### 为 Azure VM 添加磁盘
+
+[https://docs.microsoft.com/en-us/azure/virtual-machines/virtual-machines-linux-classic-attach-disk](https://docs.microsoft.com/en-us/azure/virtual-machines/virtual-machines-linux-classic-attach-disk)
+
+### 修改 Data 目录
+
+[https://www.digitalocean.com/community/tutorials/how-to-move-a-mysql-data-directory-to-a-new-location-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-move-a-mysql-data-directory-to-a-new-location-on-ubuntu-16-04)
+
+
+## 权限控制
+
+### 添加用户
+
+```sql
+# 添加仅允许从 localhost 访问的帐户
+CREATE USER 'admin'@'localhost' IDENTIFIED BY 'admin_pass';
+
+# 允许 admin 用户从任何主机全操作权限访问所有库
+GRANT ALL PRIVILEGES ON *.* TO 'admin'@'%' WITH GRANT OPTION;
+
+# 撤销 admin 用户从任何主机全操作权限访问所有库
+REVOKE ALL PRIVILEGES ON *.* FROM 'admin'@'%';
+```
