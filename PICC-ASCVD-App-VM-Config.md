@@ -180,14 +180,19 @@ sudo rabbitmq-plugins enable rabbitmq_management
 sudo rabbitmqctl add_user jk 123456
 sudo rabbitmqctl set_user_tags jk administrator
 
-# 设置 file descriptor 上限:
+# 设置系统 file descriptor 上限:
 
-# 向 /ietiic/security/limits.conf 中添加:
+# 向 /etc/security/limits.conf 中添加:
 *  soft  nofile 4096
 *  hard  nofile 65536
 
 # 向 /etc/pam.d/common-session 中添加:
 session required pam_limits.so
+
+# 修改 RabbitMQ File Soft Limit
+# /etc/default/rabbitmq-server
+
+ulimit -S -n 8192
 
 sudo reboot
 ```
