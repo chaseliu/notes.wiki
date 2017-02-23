@@ -35,3 +35,22 @@ GRANT ALL PRIVILEGES ON *.* TO 'admin'@'%' WITH GRANT OPTION;
 # 撤销 admin 用户从任何主机全操作权限访问所有库
 REVOKE ALL PRIVILEGES ON *.* FROM 'admin'@'%';
 ```
+
+## 日志、备份与恢复
+
+### Binlog
+
+向 `/etc/mysql/mysql.conf.d/mysqld.cnf` 中添加以下内容以启动 binlog:
+
+```
+log-bin          = /data/mysql/binlog/log
+expire-logs-days = 30
+max-binlog-size  = 1024M
+server-id        = 1
+```
+
+### mysqldump
+
+```bash
+$ mysqldump -u root -p databasename > backupfilename.sql
+```
