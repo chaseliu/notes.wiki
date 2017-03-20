@@ -3,7 +3,16 @@
 ```bash
 $ sudo add-apt-repository ppa:fkrull/deadsnakes
 $ sudo apt-get update
-$ sudo apt-get install python3.6 python3.6-dev python3.6-virtualenv nginx
+$ sudo apt-get install python3.6 python3.6-dev nginx
+```
+
+## 安装 pip 和 virtualenv
+
+```bash
+$ cd
+$ curl curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+$ sudo python3.6 get-pip.py
+$ sudo python3.6 -m pip install virtualenv
 ```
 
 
@@ -11,7 +20,7 @@ $ sudo apt-get install python3.6 python3.6-dev python3.6-virtualenv nginx
 
 ```bash
 $ cd $(project_dir)
-$ virtualenv venv
+$ python3.6 -m virtualenv venv
 $ source venv/bin/activate
 $ pip install -r requirements.txt
 ```
