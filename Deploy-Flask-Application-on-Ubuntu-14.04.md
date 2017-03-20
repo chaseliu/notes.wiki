@@ -3,7 +3,7 @@
 ```bash
 $ sudo add-apt-repository ppa:fkrull/deadsnakes
 $ sudo apt-get update
-$ sudo apt-get install python3.6 python3.6-dev nginx
+$ sudo apt-get install python3.6 python3.6-dev python3.6-virtualenv nginx
 ```
 
 
@@ -11,7 +11,7 @@ $ sudo apt-get install python3.6 python3.6-dev nginx
 
 ```bash
 $ cd $(project_dir)
-$ pip3 virtualenv venv
+$ virtualenv venv
 $ source venv/bin/activate
 $ pip install -r requirements.txt
 ```
@@ -19,7 +19,7 @@ $ pip install -r requirements.txt
 
 ## 创建 WSGI App 入口文件
 
-`vim $(project_dir)/wsgi.py`
+`$ vim $(project_dir)/wsgi.py`
 
 ```python
 import os
@@ -34,7 +34,7 @@ if __name__ == '__main__':
 
 ## 创建 uWSGI 配置文件
 
-`vim $(project_dir)/uwsgi.ini`
+`$ vim $(project_dir)/uwsgi.ini`
 
 ```ini
 [uwsgi]
