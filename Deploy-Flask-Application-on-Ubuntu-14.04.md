@@ -133,7 +133,7 @@ server {
 ```
 
 
-## Reference：
+## Reference
 
 1. [How To Serve Flask Applications with uWSGI and Nginx on Ubuntu 14.04](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uwsgi-and-nginx-on-ubuntu-14-04)
 2. [How do I install newer Python versions using apt-get?](http://askubuntu.com/questions/682869/how-do-i-install-newer-python-versions-using-apt-get)
