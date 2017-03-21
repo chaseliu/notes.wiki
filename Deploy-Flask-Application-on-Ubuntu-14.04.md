@@ -16,7 +16,7 @@ $ sudo python3.6 -m pip install virtualenv
 ```
 
 
-## 在project中创建虚拟环境
+## 在项目文件夹中创建虚拟环境
 
 ```bash
 $ cd $(project_dir)
@@ -142,7 +142,21 @@ server {
 ```
 
 
+## 安装 Redis
+
+```bash
+$ cd
+$ wget http://download.redis.io/releases/redis-stable.tar.gz
+$ tar xzf redis-stable.tar.gz
+$ cd redis-stable
+$ make
+$ sudo make install
+$ sudo utils/.install_server.sh
+```
+
+
 ## Reference
 
 1. [How To Serve Flask Applications with uWSGI and Nginx on Ubuntu 14.04](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uwsgi-and-nginx-on-ubuntu-14-04)
 2. [How do I install newer Python versions using apt-get?](http://askubuntu.com/questions/682869/how-do-i-install-newer-python-versions-using-apt-get)
+3. [How To Install and Use Redis](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-redis)
