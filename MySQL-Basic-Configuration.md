@@ -21,6 +21,14 @@ sudo mysql_secure_installation
 [https://www.digitalocean.com/community/tutorials/how-to-move-a-mysql-data-directory-to-a-new-location-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-move-a-mysql-data-directory-to-a-new-location-on-ubuntu-16-04)
 
 
+## 数据库维护
+
+```sql
+# 创建库
+CREATE DATABASE `dbname` CHARACTER SET utf8 COLLATE utf8_bin;
+```
+
+
 ## 权限控制
 
 ### 添加用户
@@ -34,6 +42,12 @@ GRANT ALL PRIVILEGES ON *.* TO 'admin'@'%' WITH GRANT OPTION;
 
 # 撤销 admin 用户从任何主机全操作权限访问所有库
 REVOKE ALL PRIVILEGES ON *.* FROM 'admin'@'%';
+
+# 查看用户列表
+SELECT host, user FROM mysql.user;
+
+# 查看用户权限
+SHOW GRANTS FOR [user];
 ```
 
 ## 日志、备份与恢复
