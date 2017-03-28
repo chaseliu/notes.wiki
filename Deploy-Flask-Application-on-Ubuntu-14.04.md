@@ -1,3 +1,8 @@
+## Prerequisite Setups
+
+[https://github.com/chaseliu/notes/wiki/ASCVD-VM-Config#预备工作](https://github.com/chaseliu/notes/wiki/ASCVD-VM-Config#预备工作)
+
+
 ## Install Python3.6 and Nginx
 
 ```bash
