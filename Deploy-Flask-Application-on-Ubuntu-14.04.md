@@ -1,4 +1,4 @@
-## 安装 Python3.6 和 Nginx
+## Install Python3.6 and Nginx
 
 ```bash
 $ sudo add-apt-repository ppa:fkrull/deadsnakes
@@ -6,7 +6,7 @@ $ sudo apt-get update
 $ sudo apt-get install python3.6 python3.6-dev nginx
 ```
 
-## 安装 pip 和 virtualenv
+## Install pip and virtualenv
 
 ```bash
 $ cd
@@ -16,7 +16,7 @@ $ sudo python3.6 -m pip install virtualenv
 ```
 
 
-## 在项目文件夹中创建虚拟环境
+## Create virtual environment in project directory
 
 ```bash
 $ cd $(project_dir)
@@ -26,7 +26,7 @@ $ pip install -r requirements.txt
 ```
 
 
-## 创建 WSGI App 入口文件
+## Create WSGI entry point
 
 `$ vim $(project_dir)/wsgi.py`
 
@@ -41,7 +41,7 @@ if __name__ == '__main__':
 ```
 
 
-## 创建 uWSGI 配置文件
+## Create uWSGI configuration
 
 `$ vim $(project_dir)/uwsgi.ini`
 
@@ -66,7 +66,7 @@ logto = ./%n.log
 ```
 
 
-## 创建启动脚本
+## Create startup script
 
 `$ sudo vim /etc/init/$(project_name).conf`
 
@@ -90,7 +90,7 @@ $ sudo start/stop/restart $(project_name)
 ```
 
 
-## Nginx 配置
+## Nginx configuration
 
 ```bash
 $ sudo touch /etc/nginx/sites-available/$(project_name)
@@ -142,7 +142,7 @@ server {
 ```
 
 
-## 安装 Redis
+## Install Redis (Optional)
 
 ```bash
 $ cd
