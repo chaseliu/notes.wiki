@@ -53,10 +53,10 @@ master = true
 processes = 2
 
 # Use ip:port socket
-# IP + Port 需要能够被 Nginx 所在主机访问，建议使用内网地址如：
+# IP + Port: accessible by Nginx server. Private net address is recommended.
 socket = 10.0.1.8:5050
 
-# Use unix socket，在本地创建 .sock 文件
+# Use unix socket
 socket = $(project_name).sock
 
 chmod-socket = 660
