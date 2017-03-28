@@ -166,3 +166,4 @@ $ sudo utils/.install_server.sh
 1. [How To Serve Flask Applications with uWSGI and Nginx on Ubuntu 14.04](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uwsgi-and-nginx-on-ubuntu-14-04)
 2. [How do I install newer Python versions using apt-get?](http://askubuntu.com/questions/682869/how-do-i-install-newer-python-versions-using-apt-get)
 3. [How To Install and Use Redis](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-redis)
+4. [How To Install The Latest Version Of Nginx On Ubuntu 12.10](https://www.digitalocean.com/community/tutorials/how-to-install-the-latest-version-of-nginx-on-ubuntu-12-10)
