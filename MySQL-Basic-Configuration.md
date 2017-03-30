@@ -66,5 +66,9 @@ server-id        = 1
 ### mysqldump
 
 ```bash
+# dump 
 $ mysqldump -u root -p databasename > backupfilename.sql
+
+# recover
+$ mysql -u root -p databasename < backupfilename.sql
 ```
