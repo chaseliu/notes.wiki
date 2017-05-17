@@ -22,12 +22,14 @@ server-id        = 1
 
 ### Docker Run Args
 
-- `--name mysql`
-- `-v /home/jk/data:/var/lib/mysql` (Default data dir)
-- `-v /home/jk/mysql-confs:/etc/mysql/conf.d` (Default conf dir)
-- `-p 3306:3306` (Default port. Make sure the 3306 of the host is accessible)
-- `-e MYSQL_ROOT_PASSWORD=my-secret-pw` (If data dir contains files of an existing database instance, root password will be omitted anyway.)
-- `mysql:5.7`
+| args | description |
+| --- | --- |
+| `--name mysql` | |
+|`-v /my/own/datadir:/var/lib/mysql` | default data dir |
+|`-v /my/own/confdir:/etc/mysql/conf.d` | default conf dir |
+| `-p 3306:3306` | default port. 3306 of the host should be accessible |
+| `-e MYSQL_ROOT_PASSWORD=my-secret-pw` | If data dir contains files of an existing database instance, root password will be omitted anyway. |
+| `mysql:5.7` | mysql-5.7 |
 
 `$ docker run --name mysql -v /home/jk/data:/var/lib/mysql -v /home/jk/mysql-confs:/etc/mysql/conf.d -p 3306:3306 -d mysql:5.7`
 
