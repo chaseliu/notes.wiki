@@ -4,7 +4,7 @@ Official Image: [https://hub.docker.com/_/mysql/](https://hub.docker.com/_/mysql
 
 ### Custom conf
 
-```
+```ini
 [mysqld]
 
 # By default we only accept connections from localhost
@@ -28,10 +28,10 @@ server-id        = 1
 - `-p 3306:3306` (default port. Make sure the 3306 of the host is accessible)
 - `mysql:5.7`
 
-`docker run --name mysql -v /home/jk/data:/var/lib/mysql -v /home/jk/mysql-confs:/etc/mysql/conf.d -p 3306:3306 -d mysql:5.7`
+`$ docker run --name mysql -v /home/jk/data:/var/lib/mysql -v /home/jk/mysql-confs:/etc/mysql/conf.d -p 3306:3306 -d mysql:5.7`
 
 Use `netstat -tulpen` to list host port usage to check the running status of MySQL.
 
 ### MySQL CLI
 
-`docker run -it --link mysql:mysql --rm mysql sh -c 'exec mysql -h "$MYSQL_PORT_3306_TCP_ADDR" -P "$MYSQL_PORT_3306_TCP_PORT" -u root -p "$MYSQL_ENV_MYSQL_ROOT_PASSWORD"'`
+`$ docker run -it --link mysql:mysql --rm mysql sh -c 'exec mysql -h "$MYSQL_PORT_3306_TCP_ADDR" -P "$MYSQL_PORT_3306_TCP_PORT" -u root -p "$MYSQL_ENV_MYSQL_ROOT_PASSWORD"'`
