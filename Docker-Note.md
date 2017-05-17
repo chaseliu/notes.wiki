@@ -31,7 +31,7 @@ server-id        = 1
 | `-e MYSQL_ROOT_PASSWORD=my-secret-pw` | If data dir contains files of an existing database instance, root password will be omitted anyway. |
 | `mysql:5.7` | mysql-5.7 |
 
-```
+```bash
 $ docker run \
   --name mysql \
   -v /home/jk/data:/var/lib/mysql \
@@ -44,7 +44,7 @@ Use `netstat -tulpen` to list host port usage to check the running status of MyS
 
 ### MySQL CLI
 
-```
+```bash
 $ docker run \
   -it --link mysql:mysql \
   --rm mysql sh \
