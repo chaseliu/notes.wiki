@@ -49,7 +49,14 @@ $ docker run \
   -it --link mysql:mysql \
   --rm mysql sh \
   -c 'exec mysql -h "$MYSQL_PORT_3306_TCP_ADDR" -P "$MYSQL_PORT_3306_TCP_PORT" -u root -p "$MYSQL_ENV_MYSQL_ROOT_PASSWORD"'
+
+# recover from dump
+docker exec -i MYSQL-CONTAINER_NAME mysql -u root --password TARGET_DB < dump.sql 
+
+# dump
+docker exec some-mysql sh -c 'exec mysqldump --all-databases -uroot -p"$MYSQL_ROOT_PASSWORD"' > /some/path/on/your/host/all-databases.sql
 ```
+
 
 ## Redis
 
