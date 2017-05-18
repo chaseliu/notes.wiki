@@ -50,3 +50,13 @@ $ docker run \
   --rm mysql sh \
   -c 'exec mysql -h "$MYSQL_PORT_3306_TCP_ADDR" -P "$MYSQL_PORT_3306_TCP_PORT" -u root -p "$MYSQL_ENV_MYSQL_ROOT_PASSWORD"'
 ```
+
+## Redis
+
+```
+# run redis-server
+$ docker run --name redis -p 6379:6379 -d redis
+
+# run redis-cli
+$ docker run -it --link redis:redis --rm redis redis-cli -h redis -p 6379 
+```
