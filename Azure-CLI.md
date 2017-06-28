@@ -40,7 +40,9 @@ Response
 az group create --name myResourceGroup --location westeurope
 
 # Create a new virtual machine, this creates SSH keys if not present.
-az vm create --resource-group myResourceGroup --name myVM --image UbuntuLTS --generate-ssh-keys --admin-username jk --ssh-key-value "~/.ssh/id_rsa.pub"
+az vm create -g ascvd -n ascvd-docker --image UbuntuLTS --generate-ssh-keys \
+  --admin-username jk --ssh-key-value "~/.ssh/id_rsa.pub"\ 
+  --size Standard_D2_v2 --storage-sku Standard_LRS
 
 # Open port 80 to allow web traffic to host.
   az vm open-port --port 80 --resource-group myResourceGroup --name myVM
