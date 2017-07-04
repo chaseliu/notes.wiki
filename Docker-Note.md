@@ -1,3 +1,17 @@
+## Update Docker Registry Mirrors
+
+```bash
+$ sudo vim /etc/docker/daemon.json
+```
+
+在其中添加以下属性
+
+```json
+{
+  "registry-mirrors": ["https://docker.mirrors.ustc.edu.cn"]
+}
+```
+
 ## MySQL
 
 Official Image: [https://hub.docker.com/_/mysql/](https://hub.docker.com/_/mysql/)
